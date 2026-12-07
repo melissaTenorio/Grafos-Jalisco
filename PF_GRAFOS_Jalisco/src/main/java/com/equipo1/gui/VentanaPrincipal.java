@@ -34,6 +34,7 @@ public class VentanaPrincipal extends JFrame {
     private static final String BFS = "bfs";
     private static final String DFS = "dfs";
     private static final String PRIM = "prim";
+    private static final String KRUSKAL = "kruskal";
     private static final String COMPLEJIDAD = "complejidad";
     private static final String PENDIENTE = "pendiente";
 
@@ -87,6 +88,7 @@ public class VentanaPrincipal extends JFrame {
         centro.add(new PanelBFS(grafo), BFS);
         centro.add(new PanelDFS(grafo), DFS);
         centro.add(new PanelPrim(grafo), PRIM);
+        centro.add(new PanelKruskal(grafo), KRUSKAL);
         centro.add(new PanelComplejidad(grafo), COMPLEJIDAD);
         centro.add(pantallaPendiente, PENDIENTE);
 
@@ -121,7 +123,7 @@ public class VentanaPrincipal extends JFrame {
         menu.add(Box.createVerticalStrut(14));
 
         menu.add(etiqueta("3. Árbol de Expansión Mínima", SANGRIA_SECCION));
-        menu.add(pendiente("a. Kruskal"));
+        menu.add(opcion("a. Kruskal", KRUSKAL));
         menu.add(opcion("b. Prim", PRIM));
         menu.add(Box.createVerticalStrut(14));
 

@@ -5,10 +5,12 @@ package com.equipo1.modelo;
 
 import com.equipo1.resultados.ResultadoBFS;
 import com.equipo1.resultados.ResultadoDFS;
+import com.equipo1.resultados.ResultadoKruskal;
 import com.equipo1.resultados.ResultadoPrim;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
@@ -241,6 +243,75 @@ public class Grafo {
             }
         }
         return r;
+    }
+    
+    /**
+     * Calcula el Árbol de Expansión Mínima (MST) utilizando el algoritmo de Kruskal.
+     * Ordena todas las carreteras por distancia ascendente y las incorpora siempre que
+     * no formen ciclos, verificándolo mediante conjuntos disjuntos (Union-Find).
+     *
+     * @return objeto {@link ResultadoKruskal} con las aristas del MST y su peso total
+     */
+    public ResultadoKruskal kruskal() {
+        int n = localidades.size();
+        ResultadoKruskal r = new ResultadoKruskal();
+
+        ArrayList<Artista> ordenadas = new ArrayList<>(aristas);
+        Collections.sort(ordenadas);
+
+        int[] padre = new int[n];
+        int[] rango = new int[n];
+        for (int i = 0; i < n; i++) {
+            padre[i] = i;
+        }
+
+        for (Artista a : ordenadas) {
+            if (r.getArbol().size() == n - 1) break;
+            int raizU = encontrar(padre, a.getOrigen());
+            int raizV = encontrar(padre, a.getDestino());
+            if (raizU != raizV) {
+                unir(padre, rango, raizU, raizV);
+                r.getArbol().add(a);
+                r.setPeso(a.getKm());
+            } else {
+                r.setAristasDescartadas(r.getAristasDescartadas() + 1);
+            }
+        }
+        return r;
+    }
+
+    /**
+     * Encuentra el representante (raíz) del conjunto al que pertenece un vértice
+     * aplicando compresión de caminos.
+     *
+     * @param padre arreglo de padres de la estructura Union-Find
+     * @param x     identificador del vértice a consultar
+     * @return identificador de la raíz del conjunto
+     */
+    private int encontrar(int[] padre, int x) {
+        if (padre[x] != x) {
+            padre[x] = encontrar(padre, padre[x]);
+        }
+        return padre[x];
+    }
+
+    /**
+     * Une dos conjuntos disjuntos mediante unión por rango para mantener el árbol balanceado.
+     *
+     * @param padre arreglo de padres de la estructura Union-Find
+     * @param rango arreglo de alturas aproximadas de cada árbol
+     * @param raizU raíz del primer conjunto
+     * @param raizV raíz del segundo conjunto
+     */
+    private void unir(int[] padre, int[] rango, int raizU, int raizV) {
+        if (rango[raizU] < rango[raizV]) {
+            padre[raizU] = raizV;
+        } else if (rango[raizU] > rango[raizV]) {
+            padre[raizV] = raizU;
+        } else {
+            padre[raizV] = raizU;
+            rango[raizU]++;
+        }
     }
 
     public ArrayList<Localidad> getLocalidades() {

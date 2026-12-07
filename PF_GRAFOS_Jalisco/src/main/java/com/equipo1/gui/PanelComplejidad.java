@@ -127,7 +127,26 @@ public class PanelComplejidad extends JPanel {
             {"return r;", "1"},
         }, (v, e) -> 12 * v + 6 * e - 1, false),
 
-        new Reporte("3a", "Kruskal", "—", "Pendiente", null, null, false),
+        new Reporte("3a", "Kruskal", "E·log₂E + 7E + 4V + 4", "O(E log E) = O(E log V)", new String[][]{
+            {"int n = localidades.size();", "1"},
+            {"ResultadoKruskal r = new ResultadoKruskal();", "1"},
+            {"ArrayList<Artista> ordenadas = new ArrayList<>(aristas);", "E"},
+            {"Collections.sort(ordenadas);", "≤ E · log E"},
+            {"int[] padre = new int[n];", "V"},
+            {"int[] rango = new int[n];", "V"},
+            {"for (int i = 0; i < n; i++) {", "V + 1"},
+            {"    padre[i] = i;", "V"},
+            {"for (Artista a : ordenadas) {", "≤ E + 1"},
+            {"    if (r.arbol.size() == n - 1) break;", "≤ E"},
+            {"    int raizU = encontrar(padre, a.origen);", "≤ E"},
+            {"    int raizV = encontrar(padre, a.destino);", "≤ E"},
+            {"    if (raizU != raizV) {", "≤ E"},
+            {"        unir(padre, rango, raizU, raizV);", "V - 1"},
+            {"        r.arbol.add(a);", "V - 1"},
+            {"        r.peso += a.km;", "V - 1"},
+            {"    } else { r.aristasDescartadas++; }", "≤ E - V + 1"},
+            {"return r;", "1"},
+        }, (v, e) -> e * (Math.log(e) / Math.log(2)) + 7 * e + 4 * v + 4, true),
 
         new Reporte("3b", "Prim", "2E·log₂E + 7E + 7V + 2", "O(E log E) = O(E log V)", new String[][]{
             {"int n = localidades.size();", "1"},
