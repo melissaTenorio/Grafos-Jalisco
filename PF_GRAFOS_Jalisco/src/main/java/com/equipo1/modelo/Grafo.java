@@ -7,6 +7,7 @@ import com.equipo1.resultados.ResultadoBFS;
 import com.equipo1.resultados.ResultadoDFS;
 import com.equipo1.resultados.ResultadoKruskal;
 import com.equipo1.resultados.ResultadoPrim;
+import com.equipo1.resultados.ResultadoDijkstra;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -277,6 +278,70 @@ public class Grafo {
                 r.setAristasDescartadas(r.getAristasDescartadas() + 1);
             }
         }
+        return r;
+    }
+    
+    /**
+     * Calcula la ruta más corta entre una localidad de origen y una de destino mediante
+     * el algoritmo de Dijkstra con cola de prioridad, registrando la evolución de distancias
+     * en cada paso.
+     *
+     * @param origen  identificador de la localidad inicial
+     * @param destino identificador de la localidad destino
+     * @return objeto {@link ResultadoDijkstra} con el camino óptimo, distancia total y tabla de evolución
+     */
+    public ResultadoDijkstra dijkstra(int origen, int destino) {
+        int n = localidades.size();
+        ResultadoDijkstra r = new ResultadoDijkstra(n, origen, destino);
+        Arrays.fill(r.getDistancias(), Integer.MAX_VALUE);
+        Arrays.fill(r.getPadre(), -1);
+        boolean[] visitado = new boolean[n];
+
+        r.getDistancias()[origen] = 0;
+        r.getEvolucion().add(r.getDistancias().clone());
+
+        PriorityQueue<int[]> cola = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+        cola.add(new int[]{origen, 0});
+
+        while (!cola.isEmpty()) {
+            int[] actual = cola.poll();
+            int u = actual[0];
+            if (visitado[u]) continue;
+            visitado[u] = true;
+            r.getOrdenProcesado().add(u);
+
+            for (Artista a : adyacencia.get(u)) {
+                int v = vecino(a, u);
+                if (!visitado[v] && r.getDistancias()[u] != Integer.MAX_VALUE) {
+                    int nuevaDist = r.getDistancias()[u] + a.getKm();
+                    if (nuevaDist < r.getDistancias()[v]) {
+                        r.getDistancias()[v] = nuevaDist;
+                        r.getPadre()[v] = u;
+                        cola.add(new int[]{v, nuevaDist});
+                    }
+                }
+            }
+            r.getEvolucion().add(r.getDistancias().clone());
+        }
+
+        if (r.getDistancias()[destino] == Integer.MAX_VALUE) {
+            r.setDistanciaTotal(-1);
+            return r;
+        }
+
+        r.setDistanciaTotal(r.getDistancias()[destino]);
+        int curr = destino;
+        while (curr != -1) {
+            r.getCamino().add(curr);
+            int p = r.getPadre()[curr];
+            if (p != -1) {
+                int pesoTramo = r.getDistancias()[curr] - r.getDistancias()[p];
+                r.getAristasCamino().add(new Artista(p, curr, pesoTramo));
+            }
+            curr = p;
+        }
+        Collections.reverse(r.getCamino());
+        Collections.reverse(r.getAristasCamino());
         return r;
     }
 

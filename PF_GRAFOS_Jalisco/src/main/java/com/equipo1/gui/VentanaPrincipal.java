@@ -35,6 +35,7 @@ public class VentanaPrincipal extends JFrame {
     private static final String DFS = "dfs";
     private static final String PRIM = "prim";
     private static final String KRUSKAL = "kruskal";
+    private static final String DIJKSTRA = "dijkstra";
     private static final String COMPLEJIDAD = "complejidad";
     private static final String PENDIENTE = "pendiente";
 
@@ -89,6 +90,7 @@ public class VentanaPrincipal extends JFrame {
         centro.add(new PanelDFS(grafo), DFS);
         centro.add(new PanelPrim(grafo), PRIM);
         centro.add(new PanelKruskal(grafo), KRUSKAL);
+        centro.add(new PanelDijkstra(grafo), DIJKSTRA);
         centro.add(new PanelComplejidad(grafo), COMPLEJIDAD);
         centro.add(pantallaPendiente, PENDIENTE);
 
@@ -128,7 +130,7 @@ public class VentanaPrincipal extends JFrame {
         menu.add(Box.createVerticalStrut(14));
 
         menu.add(etiqueta("4. Ruta más corta", SANGRIA_SECCION));
-        menu.add(pendiente("a. Dijkstra"));
+        menu.add(opcion("a. Dijkstra", DIJKSTRA));
         menu.add(Box.createVerticalStrut(14));
 
         JButton bComplejidad = opcion("5. Complejidad", COMPLEJIDAD);
