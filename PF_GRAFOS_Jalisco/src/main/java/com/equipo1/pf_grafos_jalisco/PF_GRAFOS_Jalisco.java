@@ -2,8 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.pf_grafos_jalisco;
 
+import com.equipo1.gui.VentanaPrincipal;
+import com.equipo1.modelo.Grafo;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 

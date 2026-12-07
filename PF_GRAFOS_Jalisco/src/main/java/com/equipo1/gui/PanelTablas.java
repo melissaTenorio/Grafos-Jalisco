@@ -1,5 +1,9 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.gui;
 
+import com.equipo1.util.UtilGUI;
+import com.equipo1.modelo.Grafo;
+import com.equipo1.modelo.Artista;
+import com.equipo1.modelo.Localidad;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.JLabel;
@@ -13,9 +17,9 @@ public class PanelTablas extends JPanel {
         JTable nodos = UtilGUI.crearTabla(
                 new String[]{"ID", "Localidad", "Población", "Grado"},
                 new Class<?>[]{Integer.class, String.class, Integer.class, Integer.class});
-        for (Localidad l : grafo.localidades) {
+        for (Localidad l : grafo.getLocalidades()) {
             UtilGUI.modelo(nodos).addRow(new Object[]{
-                l.id, l.nombre, l.poblacion, grafo.adyacencia.get(l.id).size()});
+                l.getId(), l.getNombre(), l.getPoblacion(), grafo.getAdyacencia().get(l.getId()).size()});
         }
         nodos.getColumnModel().getColumn(0).setMaxWidth(50);
         nodos.getColumnModel().getColumn(3).setMaxWidth(70);
@@ -24,19 +28,19 @@ public class PanelTablas extends JPanel {
                 new String[]{"#", "Origen", "Destino", "Km"},
                 new Class<?>[]{Integer.class, String.class, String.class, Integer.class});
         int total = 0;
-        for (int i = 0; i < grafo.aristas.size(); i++) {
-            Artista a = grafo.aristas.get(i);
+        for (int i = 0; i < grafo.getAristas().size(); i++) {
+            Artista a = grafo.getAristas().get(i);
             UtilGUI.modelo(aristas).addRow(new Object[]{
-                i + 1, grafo.localidades.get(a.origen).nombre,
-                grafo.localidades.get(a.destino).nombre, a.km});
-            total += a.km;
+                i + 1, grafo.getLocalidades().get(a.getOrigen()).getNombre(),
+                grafo.getLocalidades().get(a.getDestino()).getNombre(), a.getKm()});
+            total += a.getKm();
         }
         aristas.getColumnModel().getColumn(0).setMaxWidth(50);
         aristas.getColumnModel().getColumn(3).setMaxWidth(70);
 
         JPanel centro = new JPanel(new GridLayout(1, 2));
-        centro.add(UtilGUI.conTitulo(nodos, "Nodos (" + grafo.localidades.size() + " localidades)"));
-        centro.add(UtilGUI.conTitulo(aristas, "Aristas (" + grafo.aristas.size() + " carreteras)"));
+        centro.add(UtilGUI.conTitulo(nodos, "Nodos (" + grafo.getLocalidades().size() + " localidades)"));
+        centro.add(UtilGUI.conTitulo(aristas, "Aristas (" + grafo.getAristas().size() + " carreteras)"));
 
         JLabel pie = UtilGUI.margen(new JLabel("Suma de todas las distancias: " + total
                 + " km   ·   Grado = número de carreteras que salen de la localidad"), 8);

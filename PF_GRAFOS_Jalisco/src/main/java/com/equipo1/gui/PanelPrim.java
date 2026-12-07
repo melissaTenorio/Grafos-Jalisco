@@ -1,5 +1,10 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.gui;
 
+import com.equipo1.util.UtilGUI;
+import com.equipo1.resultados.ResultadoPrim;
+import com.equipo1.modelo.Grafo;
+import com.equipo1.modelo.Artista;
+import com.equipo1.modelo.Localidad;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -22,7 +27,7 @@ public class PanelPrim extends JPanel {
         super(new BorderLayout());
         this.grafo = grafo;
 
-        comboInicio = new JComboBox<>(grafo.localidades.toArray(new Localidad[0]));
+        comboInicio = new JComboBox<>(grafo.getLocalidades().toArray(new Localidad[0]));
         comboInicio.setMaximumRowCount(15);
         JButton ejecutar = new JButton("Ejecutar Prim");
         ejecutar.addActionListener(e -> ejecutar());
@@ -58,29 +63,29 @@ public class PanelPrim extends JPanel {
     }
 
     private void ejecutar() {
-        int inicio = ((Localidad) comboInicio.getSelectedItem()).id;
+        int inicio = ((Localidad) comboInicio.getSelectedItem()).getId();
         ResultadoPrim r = grafo.prim(inicio);
 
         UtilGUI.modelo(tablaAristas).setRowCount(0);
         int acumulado = 0;
-        for (int i = 0; i < r.arbol.size(); i++) {
-            Artista a = r.arbol.get(i);
-            acumulado += a.km;
+        for (int i = 0; i < r.getArbol().size(); i++) {
+            Artista a = r.getArbol().get(i);
+            acumulado += a.getKm();
             UtilGUI.modelo(tablaAristas).addRow(new Object[]{
-                i + 1, nombre(a.origen), nombre(a.destino), a.km, acumulado});
+                i + 1, nombre(a.getOrigen()), nombre(a.getDestino()), a.getKm(), acumulado});
         }
 
-        pesoTotal.setText("Peso total del árbol: " + r.peso + " km   ·   Aristas: " + r.arbol.size());
+        pesoTotal.setText("Peso total del árbol: " + r.getPeso() + " km   ·   Aristas: " + r.getArbol().size());
 
-        int[] paso = new int[grafo.localidades.size()];
-        for (int i = 0; i < r.orden.size(); i++) {
-            paso[r.orden.get(i)] = i + 1;
+        int[] paso = new int[grafo.getLocalidades().size()];
+        for (int i = 0; i < r.getOrden().size(); i++) {
+            paso[r.getOrden().get(i)] = i + 1;
         }
-        dibujo.resaltarArbol("Prim desde " + nombre(inicio) + ": peso total " + r.peso
-                + " km   (#n = orden en que entra al árbol)", r.arbol, null, paso);
+        dibujo.resaltarArbol("Prim desde " + nombre(inicio) + ": peso total " + r.getPeso()
+                + " km   (#n = orden en que entra al árbol)", r.getArbol(), null, paso);
     }
 
     private String nombre(int id) {
-        return grafo.localidades.get(id).nombre;
+        return grafo.getLocalidades().get(id).getNombre();
     }
 }

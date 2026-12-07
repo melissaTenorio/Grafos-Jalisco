@@ -1,5 +1,7 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.gui;
 
+import com.equipo1.util.UtilGUI;
+import com.equipo1.modelo.Grafo;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.util.function.ToDoubleBiFunction;
@@ -134,8 +136,8 @@ public class PanelComplejidad extends JPanel {
 
     public PanelComplejidad(Grafo grafo) {
         super(new BorderLayout());
-        int v = grafo.localidades.size();
-        int e = grafo.aristas.size();
+        int v = grafo.getLocalidades().size();
+        int e = grafo.getAristas().size();
 
         JTable resumen = UtilGUI.crearTabla(
                 new String[]{"Opción", "Algoritmo", "T(V, E)  (conteo de líneas)",

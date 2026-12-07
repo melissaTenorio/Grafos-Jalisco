@@ -1,5 +1,8 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.gui;
 
+import com.equipo1.modelo.Grafo;
+import com.equipo1.modelo.Artista;
+import com.equipo1.modelo.Localidad;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -71,7 +74,7 @@ public class PanelGrafo extends JPanel {
 
         boolean hayArbol = arbol != null;
 
-        for (Artista a : grafo.aristas) {
+        for (Artista a : grafo.getAristas()) {
             if (hayArbol) {
                 if (!estaEnArbol(a)) {
                     g2.setColor(new Color(200, 200, 200));
@@ -97,33 +100,33 @@ public class PanelGrafo extends JPanel {
         }
 
         g2.setStroke(new BasicStroke(1.5f));
-        for (Localidad l : grafo.localidades) {
+        for (Localidad l : grafo.getLocalidades()) {
             Color relleno = new Color(255, 230, 150);
             if (nivel != null) {
-                relleno = (nivel[l.id] < 0) ? Color.LIGHT_GRAY
-                        : COLORES_NIVEL[nivel[l.id] % COLORES_NIVEL.length];
+                relleno = (nivel[l.getId()] < 0) ? Color.LIGHT_GRAY
+                        : COLORES_NIVEL[nivel[l.getId()] % COLORES_NIVEL.length];
             }
-            if (nivel == null && ordenVisita != null && ordenVisita[l.id] == 1) {
+            if (nivel == null && ordenVisita != null && ordenVisita[l.getId()] == 1) {
                 relleno = COLORES_NIVEL[0];
             }
             g2.setColor(relleno);
-            g2.fillOval(l.x - RADIO, l.yy - RADIO, RADIO * 2, RADIO * 2);
+            g2.fillOval(l.getX() - RADIO, l.getYy() - RADIO, RADIO * 2, RADIO * 2);
             g2.setColor(Color.BLACK);
-            g2.drawOval(l.x - RADIO, l.yy - RADIO, RADIO * 2, RADIO * 2);
+            g2.drawOval(l.getX() - RADIO, l.getYy() - RADIO, RADIO * 2, RADIO * 2);
 
             g2.setFont(new Font("SansSerif", Font.BOLD, 11));
-            String id = String.valueOf(l.id);
+            String id = String.valueOf(l.getId());
             FontMetrics fm = g2.getFontMetrics();
             g2.setColor(nivel != null ? Color.WHITE : Color.BLACK);
-            g2.drawString(id, l.x - fm.stringWidth(id) / 2, l.yy + fm.getAscent() / 2 - 1);
+            g2.drawString(id, l.getX() - fm.stringWidth(id) / 2, l.getYy() + fm.getAscent() / 2 - 1);
 
-            String etiqueta = l.nombre;
-            if (ordenVisita != null && ordenVisita[l.id] > 0) {
-                etiqueta = "#" + ordenVisita[l.id] + " " + etiqueta;
+            String etiqueta = l.getNombre();
+            if (ordenVisita != null && ordenVisita[l.getId()] > 0) {
+                etiqueta = "#" + ordenVisita[l.getId()] + " " + etiqueta;
             }
             g2.setFont(new Font("SansSerif", Font.PLAIN, 11));
             g2.setColor(Color.BLACK);
-            g2.drawString(etiqueta, l.x + RADIO + 3, l.yy - RADIO + 2);
+            g2.drawString(etiqueta, l.getX() + RADIO + 3, l.getYy() - RADIO + 2);
         }
 
         g2.setFont(new Font("SansSerif", Font.PLAIN, 12));
@@ -162,17 +165,17 @@ public class PanelGrafo extends JPanel {
     }
 
     private void dibujarLinea(Graphics2D g2, Artista a) {
-        Localidad p = grafo.localidades.get(a.origen);
-        Localidad q = grafo.localidades.get(a.destino);
-        g2.drawLine(p.x, p.yy, q.x, q.yy);
+        Localidad p = grafo.getLocalidades().get(a.getOrigen());
+        Localidad q = grafo.getLocalidades().get(a.getDestino());
+        g2.drawLine(p.getX(), p.getYy(), q.getX(), q.getYy());
     }
 
     private void dibujarPeso(Graphics2D g2, Artista a, Color color) {
-        Localidad p = grafo.localidades.get(a.origen);
-        Localidad q = grafo.localidades.get(a.destino);
-        int mx = (p.x + q.x) / 2;
-        int my = (p.yy + q.yy) / 2;
-        String texto = String.valueOf(a.km);
+        Localidad p = grafo.getLocalidades().get(a.getOrigen());
+        Localidad q = grafo.getLocalidades().get(a.getDestino());
+        int mx = (p.getX() + q.getX()) / 2;
+        int my = (p.getYy() + q.getYy()) / 2;
+        String texto = String.valueOf(a.getKm());
         g2.setFont(new Font("SansSerif", Font.PLAIN, 10));
         FontMetrics fm = g2.getFontMetrics();
         int w = fm.stringWidth(texto);
@@ -184,8 +187,8 @@ public class PanelGrafo extends JPanel {
 
     private boolean estaEnArbol(Artista a) {
         for (Artista t : arbol) {
-            if ((t.origen == a.origen && t.destino == a.destino)
-                    || (t.origen == a.destino && t.destino == a.origen)) {
+            if ((t.getOrigen() == a.getOrigen() && t.getDestino() == a.getDestino())
+                    || (t.getOrigen() == a.getDestino() && t.getDestino() == a.getOrigen())) {
                 return true;
             }
         }

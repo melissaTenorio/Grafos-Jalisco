@@ -1,5 +1,7 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.gui;
 
+import com.equipo1.util.UtilGUI;
+import com.equipo1.modelo.Grafo;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -54,8 +56,8 @@ public class VentanaPrincipal extends JFrame {
             }
         });
 
-        PanelGrafo dibujo = new PanelGrafo(grafo, "Grafo de Jalisco: " + grafo.localidades.size()
-                + " localidades y " + grafo.aristas.size() + " carreteras (distancias en km)");
+        PanelGrafo dibujo = new PanelGrafo(grafo, "Grafo de Jalisco: " + grafo.getLocalidades().size()
+                + " localidades y " + grafo.getAristas().size() + " carreteras (distancias en km)");
         JPanel pantallaGrafo = new JPanel(new BorderLayout());
         pantallaGrafo.add(UtilGUI.encabezado("Grafo gráfico"), BorderLayout.NORTH);
         pantallaGrafo.add(dibujo, BorderLayout.CENTER);

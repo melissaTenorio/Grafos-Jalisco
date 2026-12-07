@@ -1,4 +1,4 @@
-package com.mycompany.pf_grafos_jalisco;
+package com.equipo1.util;
 
 import java.awt.Color;
 import java.awt.Component;
