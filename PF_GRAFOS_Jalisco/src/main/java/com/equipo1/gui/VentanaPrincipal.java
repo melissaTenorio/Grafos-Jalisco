@@ -1,7 +1,7 @@
 package com.equipo1.gui;
 
-import com.equipo1.util.UtilGUI;
 import com.equipo1.modelo.Grafo;
+import com.equipo1.util.UtilGUI;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -22,10 +22,17 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Ventana principal de la aplicación con menú lateral y contenedor central de tarjetas (CardLayout)
+ * para navegar entre las distintas operaciones sobre el grafo de Jalisco.
+ *
+ * @author melis
+ */
 public class VentanaPrincipal extends JFrame {
     private static final String TABLAS = "tablas";
     private static final String GRAFO = "grafo";
     private static final String BFS = "bfs";
+    private static final String DFS = "dfs";
     private static final String PRIM = "prim";
     private static final String COMPLEJIDAD = "complejidad";
     private static final String PENDIENTE = "pendiente";
@@ -46,6 +53,11 @@ public class VentanaPrincipal extends JFrame {
     private final JLabel textoPendiente = UtilGUI.encabezado("");
     private JButton botonActivo;
 
+    /**
+     * Construye la ventana principal e inicializa todos los paneles de algoritmos y visualización.
+     *
+     * @param grafo instancia cargada del grafo de Jalisco
+     */
     public VentanaPrincipal(Grafo grafo) {
         super("Menú de opciones - Estado de Jalisco");
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -73,6 +85,7 @@ public class VentanaPrincipal extends JFrame {
         centro.add(new PanelTablas(grafo), TABLAS);
         centro.add(pantallaGrafo, GRAFO);
         centro.add(new PanelBFS(grafo), BFS);
+        centro.add(new PanelDFS(grafo), DFS);
         centro.add(new PanelPrim(grafo), PRIM);
         centro.add(new PanelComplejidad(grafo), COMPLEJIDAD);
         centro.add(pantallaPendiente, PENDIENTE);
@@ -104,7 +117,7 @@ public class VentanaPrincipal extends JFrame {
 
         menu.add(etiqueta("2. Recorridos", SANGRIA_SECCION));
         menu.add(opcion("a. BFS", BFS));
-        menu.add(pendiente("b. DFS"));
+        menu.add(opcion("b. DFS", DFS));
         menu.add(Box.createVerticalStrut(14));
 
         menu.add(etiqueta("3. Árbol de Expansión Mínima", SANGRIA_SECCION));

@@ -4,6 +4,7 @@
 package com.equipo1.modelo;
 
 import com.equipo1.resultados.ResultadoBFS;
+import com.equipo1.resultados.ResultadoDFS;
 import com.equipo1.resultados.ResultadoPrim;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -12,30 +13,59 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 /**
- *aqiu guarda las localidades y carrreteras de lalisco y permitira mostrar las tablas
+ * Estructura de datos que modela la red carretera del estado de Jalisco mediante
+ * listas de adyacencia. Implementa los algoritmos de recorrido y optimización.
  * @author melis y julian
  */
 public class Grafo {
+    //** Lista de vértices (localidades) del grafo.
     ArrayList<Localidad> localidades = new ArrayList<>();
+    //** Lista global de aristas (carreteras) sin duplicar.
     ArrayList<Artista> aristas = new ArrayList<>();
+    //** Lista de adyacencia indexada por el identificador de cada localidad.
     ArrayList<ArrayList<Artista>> adyacencia = new ArrayList<>();
 
+    /**
+     * Agrega una nueva localidad al grafo y crea su lista de adyacencia vacía.
+     *
+     * @param nombre    nombre de la localidad
+     * @param poblacion población total
+     * @param x         coordenada X para el gráfico
+     * @param yy        coordenada Y para el gráfico
+     */
     public void agergarLocalidad(String nombre, int poblacion, int x, int yy) {
         int id = localidades.size();
         localidades.add(new Localidad(id, nombre, poblacion, x, yy));
         adyacencia.add(new ArrayList<>());
     }
 
+    /**
+     * Registra una carretera bidireccional entre dos localidades.
+     *
+     * @param e  identificador de la primera localidad
+     * @param v  identificador de la segunda localidad
+     * @param km distancia en kilómetros
+     */
     public void agregarCarretera(int e, int v, int km) {
         aristas.add(new Artista(e, v, km));
         adyacencia.get(e).add(new Artista(e, v, km));
         adyacencia.get(v).add(new Artista(e, v, km));
     }
 
+    /**
+     * Obtiene el identificador del vértice opuesto en una arista dado uno de sus extremos.
+     *
+     * @param a      arista evaluada
+     * @param actual identificador del vértice conocido
+     * @return identificador del vértice vecino
+     */
     public int vecino(Artista a, int actual) {
         return (a.getOrigen() == actual) ? a.getDestino() : a.getOrigen();
     }
 
+    /**
+     * Inicializa el grafo con las 30 localidades principales de Jalisco y sus 32 carreteras.
+     */
     public void cargarJalisco() {
         localidades.clear();
         aristas.clear();
@@ -109,6 +139,12 @@ public class Grafo {
         agregarCarretera(6, 28, 18);
     }
 
+    /**
+     * Ejecuta un recorrido en anchura (BFS) a partir de una ciudad semilla.
+     *
+     * @param semilla identificador de la localidad inicial
+     * @return objeto {@link ResultadoBFS} con niveles, padres, orden de visita y árbol de expansión
+     */
     public ResultadoBFS bfs(int semilla) {
         int n = localidades.size();
         ResultadoBFS r = new ResultadoBFS(n, semilla);
@@ -134,7 +170,53 @@ public class Grafo {
         }
         return r;
     }
+    
+    /**
+     * Ejecuta un recorrido en profundidad (DFS) de forma recursiva a partir de una ciudad semilla.
+     *
+     * @param semilla identificador de la localidad inicial
+     * @return objeto {@link ResultadoDFS} con el orden de descubrimiento, padres, profundidad y árbol DFS
+     */
+    public ResultadoDFS dfs(int semilla) {
+        int n = localidades.size();
+        ResultadoDFS r = new ResultadoDFS(n, semilla);
+        boolean[] visitado = new boolean[n];
+        Arrays.fill(r.getPadre(), -1);
+        Arrays.fill(r.getProfundidad(), -1);
 
+        r.getProfundidad()[semilla] = 0;
+        dfsRecursivo(semilla, visitado, r);
+        return r;
+    }
+    
+    /**
+     * Método auxiliar recursivo que explora en profundidad los vecinos no visitados de un vértice.
+     *
+     * @param u        identificador de la localidad actual
+     * @param visitado arreglo de control de vértices ya descubiertos
+     * @param r        estructura acumuladora de resultados del recorrido DFS
+     */
+    private void dfsRecursivo(int u, boolean[] visitado, ResultadoDFS r) {
+        visitado[u] = true;
+        r.getOrden().add(u);
+
+        for (Artista a : adyacencia.get(u)) {
+            int v = vecino(a, u);
+            if (!visitado[v]) {
+                r.getPadre()[v] = u;
+                r.getProfundidad()[v] = r.getProfundidad()[u] + 1;
+                r.getArbol().add(new Artista(u, v, a.getKm()));
+                dfsRecursivo(v, visitado, r);
+            }
+        }
+    }
+
+    /**
+     * Calcula el Árbol de Expansión Mínima (MST) utilizando el algoritmo de Prim.
+     *
+     * @param inicio identificador de la localidad inicial
+     * @return objeto {@link ResultadoPrim} con las aristas seleccionadas y el peso total
+     */
     public ResultadoPrim prim(int inicio) {
         int n = localidades.size();
         boolean[] enArbol = new boolean[n];

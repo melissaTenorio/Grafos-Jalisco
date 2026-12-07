@@ -1,7 +1,7 @@
 package com.equipo1.gui;
 
-import com.equipo1.util.UtilGUI;
 import com.equipo1.modelo.Grafo;
+import com.equipo1.util.UtilGUI;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.util.function.ToDoubleBiFunction;
@@ -11,6 +11,12 @@ import javax.swing.JSplitPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 
+/**
+ * Panel encargado de mostrar el análisis de complejidad temporal (conteo exacto de instrucciones
+ * y notación asintótica Big O) para cada funcionalidad del sistema.
+ *
+ * @author melis, dario y julian
+ */
 public class PanelComplejidad extends JPanel {
 
     private static class Reporte {
@@ -101,7 +107,26 @@ public class PanelComplejidad extends JPanel {
             {"return r;", "1"},
         }, (v, e) -> 12 * v + 6 * e + 2, false),
 
-        new Reporte("2b", "DFS", "—", "Pendiente", null, null, false),
+        new Reporte("2b", "DFS", "12V + 6E - 1", "O(V + E)", new String[][]{
+            {"int n = localidades.size();", "1"},
+            {"ResultadoDFS r = new ResultadoDFS(n, semilla);   (crea padre[] y profundidad[])", "2V"},
+            {"boolean[] visitado = new boolean[n];", "V"},
+            {"Arrays.fill(r.padre, -1);", "V"},
+            {"Arrays.fill(r.profundidad, -1);", "V"},
+            {"r.profundidad[semilla] = 0;", "1"},
+            {"dfsRecursivo(semilla, visitado, r);   (llamada inicial)", "1"},
+            {"    visitado[u] = true;   (en dfsRecursivo)", "V"},
+            {"    r.orden.add(u);", "V"},
+            {"    for (Artista a : adyacencia.get(u)) {", "2E + V"},
+            {"        int v = vecino(a, u);", "2E"},
+            {"        if (!visitado[v]) {", "2E"},
+            {"            r.padre[v] = u;", "V - 1"},
+            {"            r.profundidad[v] = r.profundidad[u] + 1;", "V - 1"},
+            {"            r.arbol.add(new Artista(u, v, a.km));", "V - 1"},
+            {"            dfsRecursivo(v, visitado, r);   (llamadas recursivas)", "V - 1"},
+            {"return r;", "1"},
+        }, (v, e) -> 12 * v + 6 * e - 1, false),
+
         new Reporte("3a", "Kruskal", "—", "Pendiente", null, null, false),
 
         new Reporte("3b", "Prim", "2E·log₂E + 7E + 7V + 2", "O(E log E) = O(E log V)", new String[][]{
@@ -134,6 +159,11 @@ public class PanelComplejidad extends JPanel {
     private final JLabel tituloLineas = UtilGUI.encabezado("");
     private final JLabel totalLineas = new JLabel(" ");
 
+    /**
+     * Construye el panel de complejidad evaluando las fórmulas con los datos del grafo actual.
+     *
+     * @param grafo instancia del grafo de Jalisco
+     */
     public PanelComplejidad(Grafo grafo) {
         super(new BorderLayout());
         int v = grafo.getLocalidades().size();
@@ -196,9 +226,16 @@ public class PanelComplejidad extends JPanel {
         add(UtilGUI.encabezado("Complejidad"), BorderLayout.NORTH);
         add(split, BorderLayout.CENTER);
 
-        resumen.setRowSelectionInterval(3, 3);
+        resumen.setRowSelectionInterval(4, 4);
     }
 
+    /**
+     * Despliega el desglose línea por línea del algoritmo seleccionado.
+     *
+     * @param r reporte seleccionado
+     * @param v número de vértices del grafo
+     * @param e número de aristas del grafo
+     */
     private void mostrarLineas(Reporte r, int v, int e) {
         UtilGUI.modelo(tablaLineas).setRowCount(0);
         tituloLineas.setText("Conteo de líneas: " + r.nombre);
