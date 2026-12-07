@@ -1,13 +1,19 @@
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\Artista.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\Grafo.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\Localidad.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PanelBFS.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PanelComplejidad.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PanelGrafo.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PanelPrim.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PanelTablas.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\PF_GRAFOS_Jalisco.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\ResultadoBFS.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\ResultadoPrim.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\UtilGUI.java
-C:\Users\dario\Documents\Grafos-Jalisco-main\Grafos-Jalisco-main\PF_GRAFOS_Jalisco\src\main\java\com\mycompany\pf_grafos_jalisco\VentanaPrincipal.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelBFS.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelComplejidad.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelDFS.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelDijkstra.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelGrafo.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelKruskal.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelPrim.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\PanelTablas.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\gui\VentanaPrincipal.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\modelo\Artista.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\modelo\Grafo.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\modelo\Localidad.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\pf_grafos_jalisco\PF_GRAFOS_Jalisco.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\resultados\ResultadoBFS.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\resultados\ResultadoDFS.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\resultados\ResultadoDijkstra.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\resultados\ResultadoKruskal.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\resultados\ResultadoPrim.java
+G:\Mi unidad\TrabajosUNI\3erSemestre\Analisis Algoritmos\Grafos-Jalisco\PF_GRAFOS_Jalisco\src\main\java\com\equipo1\util\UtilGUI.java
